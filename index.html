@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LXP 학습 화면 개선 시안 (사전과제)</title>
@@ -107,7 +108,9 @@ svg { display: block; flex: none; }
 .progress i { display: block; height: 100%; background: var(--color-primary); border-radius: var(--radius-full); }
 
 /* ───────── 이어서 학습하기 ───────── */
-.study-card { margin-top: 0; padding: 14px var(--space-20) var(--space-20); border-radius: 0 0 var(--radius-16) var(--radius-16); margin-bottom: 0; }
+.study-card { margin-top: var(--space-16); padding: var(--space-20); border-radius: var(--radius-16); margin-bottom: 0; }
+.study-card .course-image { margin-bottom: var(--space-12); }
+.study-card .course-name { margin-bottom: var(--space-12); }
 .resume { background: var(--color-surface-sub); border-radius: var(--radius-16); padding: var(--space-20); }
 .crumb { display: flex; align-items: center; gap: var(--space-8); margin-bottom: 9px; }
 .resume-row { display: flex; gap: var(--space-12); margin-bottom: var(--space-16); }
@@ -426,6 +429,8 @@ function courseScreen() {
     <header class="header"><button class="icon-btn" data-act="my" aria-label="뒤로">${UI.back}</button><button class="icon-btn" data-act="list" aria-label="수업 목록">${UI.menu}</button><h1 class="lxp-title-sm ellipsis">${COURSE_NAME}</h1></header>
     <div class="scroll" data-scroll="course">
       <section class="card study-card">
+        <span class="course-image" aria-hidden="true">📖</span>
+        <h2 class="lxp-heading-md course-name">${COURSE_NAME}</h2>
         <div class="row" style="justify-content:flex-start"><b class="lxp-title-md">전체 학습 진행률: ${t.pct}%</b><span class="chip-info lxp-label-sm">${UI.info} 이수 조건</span></div>
         <div class="row" style="margin:var(--space-12) 0 var(--space-16)"><div class="progress"><i style="width:${t.pct}%"></i></div><span class="lxp-body-xs">${t.done}/${t.all}</span></div>
         ${resumeCard()}
